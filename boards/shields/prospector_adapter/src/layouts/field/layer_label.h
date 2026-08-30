@@ -3,9 +3,10 @@
 #include <lvgl.h>
 #include <zephyr/kernel.h>
 
-struct zmk_widget_layer_label {
-    sys_snode_t node;
-    lv_obj_t *obj;
+struct zmk_widget_layer_label
+{
+	sys_snode_t node;
+	lv_obj_t *obj;
 };
 
 int zmk_widget_layer_label_init(struct zmk_widget_layer_label *widget, lv_obj_t *parent);

@@ -1,19 +1,19 @@
 if SHIELD_PROSPECTOR_ADAPTER
 
 config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
-    default y
+	default y
 
 config ZMK_DISPLAY
-   default y
+	default y
 
 choice ZMK_DISPLAY_STATUS_SCREEN
-    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+	default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
 endchoice
 
 rsource "src/layouts/*/Kconfig.defconfig"
 
 choice ZMK_DISPLAY_WORK_QUEUE
-    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+	default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
 endchoice
 
 choice ST7789V_PIXEL_FORMAT
@@ -21,19 +21,19 @@ choice ST7789V_PIXEL_FORMAT
 endchoice
 
 config LV_Z_VDB_SIZE
-    default 50
+	default 50
 
 config LV_Z_DOUBLE_VDB
-    default y
+	default y
 
 config LV_Z_FLUSH_THREAD
-    default y
+	default y
 
 config LV_Z_MEM_POOL_SIZE
-    default 16384
+	default 16384
 
 config LV_DPI_DEF
-    default 261
+	default 261
 
 config LV_Z_BITS_PER_PIXEL
 	default 16
@@ -46,17 +46,17 @@ config LV_COLOR_16_SWAP
 	default y
 
 choice LV_FONT_DEFAULT
-    default LV_FONT_DEFAULT_MONTSERRAT_20
+	default LV_FONT_DEFAULT_MONTSERRAT_20
 endchoice
 
 config PWM
-    default y
+	default y
 
 config LED
-    default y
+	default y
 
 config PROSPECTOR_USE_AMBIENT_LIGHT_SENSOR
-    select SENSOR
-    select APDS9960
+	select SENSOR
+	select APDS9960
 
 endif

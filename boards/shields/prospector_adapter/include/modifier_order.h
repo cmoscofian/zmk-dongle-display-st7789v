@@ -2,12 +2,13 @@
 
 #include <stdbool.h>
 
-enum modifier_type {
-    MOD_TYPE_GUI = 0,
-    MOD_TYPE_ALT,
-    MOD_TYPE_CTRL,
-    MOD_TYPE_SHIFT,
-    MOD_TYPE_COUNT
+enum modifier_type
+{
+	MOD_TYPE_CTRL = 0,
+	MOD_TYPE_ALT,
+	MOD_TYPE_SHIFT,
+	MOD_TYPE_META,
+	MOD_TYPE_COUNT
 };
 
 enum modifier_type modifier_order_get(int position);

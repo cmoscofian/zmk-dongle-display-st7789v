@@ -6,10 +6,11 @@
 
 #define LAYER_DOT_COUNT ZMK_KEYMAP_LAYERS_LEN
 
-struct zmk_widget_layer_display {
-    sys_snode_t node;
-    lv_obj_t *obj;
-    lv_obj_t *dots[LAYER_DOT_COUNT];
+struct zmk_widget_layer_display
+{
+	sys_snode_t node;
+	lv_obj_t *obj;
+	lv_obj_t *dots[LAYER_DOT_COUNT];
 };
 
 int zmk_widget_layer_display_init(struct zmk_widget_layer_display *widget, lv_obj_t *parent);

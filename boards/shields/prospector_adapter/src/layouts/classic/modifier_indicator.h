@@ -3,13 +3,14 @@
 #include <lvgl.h>
 #include <zephyr/kernel.h>
 
-struct zmk_widget_modifier_indicator {
-    sys_snode_t node;
-    lv_obj_t *obj;
+struct zmk_widget_modifier_indicator
+{
+	sys_snode_t node;
+	lv_obj_t *obj;
 #ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
-    lv_obj_t *mod_labels[4];
+	lv_obj_t *mod_labels[4];
 #else
-    lv_obj_t *shift_label;
+	lv_obj_t *shift_label;
 #endif
 };
 
