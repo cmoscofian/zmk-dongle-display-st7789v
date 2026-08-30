@@ -3,8 +3,8 @@
 #include <lvgl.h>
 #include <zephyr/kernel.h>
 
-#define WPM_BAR_COUNT 24
-#define WPM_MAX 120
+#define WPM_BAR_COUNT 23
+#define WPM_MAX 100
 
 struct zmk_widget_wpm_meter
 {

@@ -25,16 +25,16 @@ zmk_display_status_screen()
     lv_obj_set_pos(zmk_widget_modifier_indicator_obj(&modifier_indicator_widget), 5, 8);
 
     zmk_widget_wpm_meter_init(&wpm_meter_widget, screen);
-    lv_obj_set_pos(zmk_widget_wpm_meter_obj(&wpm_meter_widget), 0, 42);
+    lv_obj_set_pos(zmk_widget_wpm_meter_obj(&wpm_meter_widget), 5, 42);
 
     zmk_widget_layer_display_init(&layer_display_widget, screen);
-    lv_obj_set_pos(zmk_widget_layer_display_obj(&layer_display_widget), 0, 142);
+    lv_obj_set_pos(zmk_widget_layer_display_obj(&layer_display_widget), 5, 142);
 
     zmk_widget_battery_circles_init(&battery_circles_widget, screen);
-    lv_obj_set_pos(zmk_widget_battery_circles_obj(&battery_circles_widget), 0, 170);
+    lv_obj_set_pos(zmk_widget_battery_circles_obj(&battery_circles_widget), 5, 170);
 
     zmk_widget_output_init(&output_widget, screen);
-    lv_obj_set_pos(zmk_widget_output_obj(&output_widget), 130, 170);
+    lv_obj_set_pos(zmk_widget_output_obj(&output_widget), 135, 170);
 
     return screen;
 }

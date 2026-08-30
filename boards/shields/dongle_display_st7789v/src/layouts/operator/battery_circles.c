@@ -503,9 +503,9 @@ zmk_widget_battery_circles_init(struct zmk_widget_battery_circles *widget, lv_ob
 	}
 	else if (PERIPHERAL_COUNT == 2)
 	{
-		int arc_size = 58;
+		int arc_size = 60;
 		int y_center = (62 - arc_size) / 2;
-		int spacing = 66;
+		int spacing = 65;
 
 		for (int i = 0; i < 2; i++)
 		{
@@ -542,7 +542,6 @@ zmk_widget_battery_circles_init(struct zmk_widget_battery_circles *widget, lv_ob
 			lv_obj_add_style(label, &style_label_disconnected, LV_PART_MAIN);
 			lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
 		}
-
 	}
 	else
 	{

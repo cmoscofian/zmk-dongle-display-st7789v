@@ -138,9 +138,9 @@ static lv_obj_t *
 create_toggle_btn(lv_obj_t *parent, const char *text, int x)
 {
 	lv_obj_t *btn = lv_obj_create(parent);
-	lv_obj_set_size(btn, 56, 29);
+	lv_obj_set_size(btn, 45, 29);
 	lv_obj_set_pos(btn, x, 0);
-	lv_obj_set_style_radius(btn, 6, LV_PART_MAIN);
+	lv_obj_set_style_radius(btn, 5, LV_PART_MAIN);
 	lv_obj_set_style_pad_all(btn, 0, LV_PART_MAIN);
 
 	lv_obj_t *label = lv_label_create(btn);
@@ -182,16 +182,16 @@ int
 zmk_widget_output_init(struct zmk_widget_output *widget, lv_obj_t *parent)
 {
 	widget->obj = lv_obj_create(parent);
-	lv_obj_set_size(widget->obj, 110, 62);
+	lv_obj_set_size(widget->obj, 96, 62);
 	lv_obj_set_style_bg_opa(widget->obj, LV_OPA_TRANSP, LV_PART_MAIN);
 	lv_obj_set_style_border_width(widget->obj, 0, LV_PART_MAIN);
 	lv_obj_set_style_pad_all(widget->obj, 0, LV_PART_MAIN);
 
 	widget->usb_btn = create_toggle_btn(widget->obj, "USB", 0);
-	widget->ble_btn = create_toggle_btn(widget->obj, "BLE", 55);
+	widget->ble_btn = create_toggle_btn(widget->obj, "BLE", 47);
 
 	int slot_spacing = 2;
-	int slot_width = (110 - (ZMK_BLE_PROFILE_COUNT - 1) * slot_spacing) / ZMK_BLE_PROFILE_COUNT;
+	int slot_width = (96 - (ZMK_BLE_PROFILE_COUNT - 1) * slot_spacing) / ZMK_BLE_PROFILE_COUNT;
 	bool show_numbers = (ZMK_BLE_PROFILE_COUNT <= 5);
 
 	for (int i = 0; i < ZMK_BLE_PROFILE_COUNT; i++)

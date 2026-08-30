@@ -44,12 +44,12 @@ int
 zmk_widget_layer_display_init(struct zmk_widget_layer_display *widget, lv_obj_t *parent)
 {
 	widget->obj = lv_obj_create(parent);
-	lv_obj_set_size(widget->obj, 240, 6);
+	lv_obj_set_size(widget->obj, 230, 6);
 	lv_obj_set_style_bg_opa(widget->obj, LV_OPA_TRANSP, LV_PART_MAIN);
 	lv_obj_set_style_border_width(widget->obj, 0, LV_PART_MAIN);
 	lv_obj_set_style_pad_all(widget->obj, 0, LV_PART_MAIN);
 
-	int dot_width = (240 - (LAYER_DOT_COUNT - 1) * 3) / LAYER_DOT_COUNT;
+	int dot_width = (230 - (LAYER_DOT_COUNT - 1) * 3) / LAYER_DOT_COUNT;
 	int dot_gap = 3;
 
 	for (int i = 0; i < LAYER_DOT_COUNT; i++)
