@@ -1,4 +1,5 @@
-name: prospector-zmk-module
+---
+name: zmk-dongle-display-st7789v
 build:
   cmake: .
   kconfig: Kconfig
