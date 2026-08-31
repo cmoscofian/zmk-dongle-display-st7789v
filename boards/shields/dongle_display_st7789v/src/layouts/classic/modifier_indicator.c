@@ -12,9 +12,7 @@
 
 #include <fonts.h>
 #include <symbols.h>
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 #include <modifier_order.h>
-#endif
 
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
@@ -24,9 +22,7 @@ static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 struct modifier_state
 {
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 	bool mods[4];
-#endif
 #ifdef CONFIG_DT_HAS_ZMK_BEHAVIOR_CAPS_WORD_ENABLED
 	bool caps_word;
 #endif
@@ -55,13 +51,8 @@ set_modifier_color(lv_obj_t *obj, lv_color_t color, bool is_win_icon)
 static void
 set_modifier_state(lv_obj_t *obj, bool active, bool is_win_icon)
 {
-#ifdef CONFIG_PROSPECTOR_SHOW_INACTIVE_MODIFIERS
 	lv_color_t color = active ? lv_color_hex(0x00ffe5) : lv_color_hex(0x101010);
 	set_modifier_color(obj, color, is_win_icon);
-#else
-	set_modifier_color(obj, lv_color_hex(0x00ffe5), is_win_icon);
-	lv_obj_set_style_opa(obj, active ? LV_OPA_COVER : LV_OPA_TRANSP, LV_PART_MAIN);
-#endif
 }
 
 static lv_obj_t *create_win_icon(lv_obj_t *parent)
@@ -95,7 +86,6 @@ modifier_update_cb(struct modifier_state state)
 	struct zmk_widget_modifier_indicator *widget;
 	SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node)
 	{
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 		bool is_windows = modifier_order_is_windows();
 		for (int i = 0; i < 4; i++)
 		{
@@ -122,11 +112,6 @@ modifier_update_cb(struct modifier_state state)
 #endif
 			set_modifier_state(widget->mod_labels[i], active, is_win_icon);
 		}
-#else
-#ifdef CONFIG_DT_HAS_ZMK_BEHAVIOR_CAPS_WORD_ENABLED
-		set_modifier_state(widget->shift_label, state.caps_word, false);
-#endif
-#endif
 	}
 }
 
@@ -149,27 +134,20 @@ modifier_indicator_get_state(const zmk_event_t *eh)
 #ifdef CONFIG_DT_HAS_ZMK_BEHAVIOR_CAPS_WORD_ENABLED
 		.caps_word = caps_word_active,
 #endif
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 		.mods = {false, false, false, false},
-#endif
 	};
 
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 	zmk_mod_flags_t mods = zmk_hid_get_explicit_mods();
 	state.mods[MOD_TYPE_META] = (mods & (MOD_LGUI | MOD_RGUI)) != 0;
 	state.mods[MOD_TYPE_ALT] = (mods & (MOD_LALT | MOD_RALT)) != 0;
 	state.mods[MOD_TYPE_CTRL] = (mods & (MOD_LCTL | MOD_RCTL)) != 0;
 	state.mods[MOD_TYPE_SHIFT] = (mods & (MOD_LSFT | MOD_RSFT)) != 0;
-#endif
 
 	return state;
 }
 
 ZMK_DISPLAY_WIDGET_LISTENER(widget_modifier_indicator, struct modifier_state, modifier_update_cb, modifier_indicator_get_state)
-
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 ZMK_SUBSCRIPTION(widget_modifier_indicator, zmk_keycode_state_changed);
-#endif
 
 #ifdef CONFIG_DT_HAS_ZMK_BEHAVIOR_CAPS_WORD_ENABLED
 ZMK_SUBSCRIPTION(widget_modifier_indicator, zmk_caps_word_state_changed);
@@ -187,7 +165,6 @@ zmk_widget_modifier_indicator_init(struct zmk_widget_modifier_indicator *widget,
 	lv_obj_set_flex_align(widget->obj, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
 	lv_obj_set_style_pad_row(widget->obj, 8, LV_PART_MAIN);
 
-#ifdef CONFIG_PROSPECTOR_SHOW_MODIFIERS
 	bool use_symbols = modifier_order_uses_symbols();
 	bool is_windows = modifier_order_is_windows();
 	for (int i = 0; i < 4; i++)
@@ -212,12 +189,6 @@ zmk_widget_modifier_indicator_init(struct zmk_widget_modifier_indicator *widget,
 			lv_obj_set_style_text_color(widget->mod_labels[i], lv_color_hex(0x101010), LV_PART_MAIN);
 		}
 	}
-#else
-	widget->shift_label = lv_label_create(widget->obj);
-	lv_label_set_text(widget->shift_label, SYMBOL_SHIFT_FILLED);
-	lv_obj_set_style_text_font(widget->shift_label, &Symbols_Semibold_32, LV_PART_MAIN);
-	lv_obj_set_style_text_color(widget->shift_label, lv_color_hex(0x101010), LV_PART_MAIN);
-#endif
 
 	sys_slist_append(&widgets, &widget->node);
 

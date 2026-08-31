@@ -21,25 +21,11 @@ config PROSPECTOR_STATUS_SCREEN_OPERATOR
 	bool "Operator layout"
 	help
 		Technical and information dense layout
-
 endchoice
-
-config PROSPECTOR_ROTATE_DISPLAY_180
-	bool "Rotate the display 180 degrees"
-	default n
 
 config PROSPECTOR_SHOW_MODIFIERS
 	bool "Display modifier key indicators (Cmd, Opt, Ctrl, Shift)"
 	default y
-
-config PROSPECTOR_SHOW_INACTIVE_MODIFIERS
-	bool "Show inactive modifier indicators (dim when not pressed)"
-	default y
-	depends on PROSPECTOR_SHOW_MODIFIERS
-	help
-	  When enabled, inactive modifiers are shown with a dim color.
-	  When disabled, inactive modifiers are hidden completely.
-	  Only affects classic and field layouts.
 
 config PROSPECTOR_MODIFIER_ORDER
 	string "Modifier display order"
@@ -65,9 +51,3 @@ config PROSPECTOR_MODIFIER_OS_MAC
 	bool "Mac"
 
 endchoice
-
-config PROSPECTOR_LAYER_NAME_UPPERCASE
-	bool "Display layer names in uppercase"
-	default y
-	help
-	  When enabled, layer names will be converted to uppercase for display.

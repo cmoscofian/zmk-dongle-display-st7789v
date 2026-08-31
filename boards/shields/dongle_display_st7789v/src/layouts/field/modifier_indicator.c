@@ -45,7 +45,6 @@ static bool caps_word_active = false;
 static void
 set_modifier_visible(lv_obj_t *obj, int grid_row, bool active, bool is_win_icon)
 {
-#ifdef CONFIG_PROSPECTOR_SHOW_INACTIVE_MODIFIERS
 	lv_color_t color = active ? lv_color_hex(0xFFFFFF) : lv_color_hex(0x404040);
 	if (is_win_icon)
 	{
@@ -60,23 +59,6 @@ set_modifier_visible(lv_obj_t *obj, int grid_row, bool active, bool is_win_icon)
 	}
 	lv_obj_set_style_opa(obj, LV_OPA_COVER, LV_PART_MAIN);
 	zmk_widget_line_segments_set_cell_excluded(MODIFIER_GRID_COL, grid_row, true);
-#else
-	lv_color_t color = active ? lv_color_hex(0xFFFFFF) : lv_color_hex(0x000000);
-	lv_opa_t opa = active ? LV_OPA_COVER : LV_OPA_TRANSP;
-	if (is_win_icon)
-	{
-		for (uint32_t i = 0; i < lv_obj_get_child_count(obj); i++)
-		{
-			lv_obj_set_style_bg_color(lv_obj_get_child(obj, i), color, LV_PART_MAIN);
-		}
-	}
-	else
-	{
-		lv_obj_set_style_text_color(obj, color, LV_PART_MAIN);
-	}
-	lv_obj_set_style_opa(obj, opa, LV_PART_MAIN);
-	zmk_widget_line_segments_set_cell_excluded(MODIFIER_GRID_COL, grid_row, active);
-#endif
 }
 
 static lv_obj_t *
@@ -96,13 +78,8 @@ create_win_icon(lv_obj_t *parent)
 			lv_obj_t *square = lv_obj_create(container);
 			lv_obj_set_size(square, WIN_SQUARE_SIZE, WIN_SQUARE_SIZE);
 			lv_obj_set_pos(square, col * (WIN_SQUARE_SIZE + WIN_SQUARE_GAP), row * (WIN_SQUARE_SIZE + WIN_SQUARE_GAP));
-#ifdef CONFIG_PROSPECTOR_SHOW_INACTIVE_MODIFIERS
 			lv_obj_set_style_bg_color(square, lv_color_hex(0x404040), LV_PART_MAIN);
 			lv_obj_set_style_bg_opa(square, LV_OPA_COVER, LV_PART_MAIN);
-#else
-			lv_obj_set_style_bg_color(square, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
-			lv_obj_set_style_bg_opa(square, LV_OPA_TRANSP, LV_PART_MAIN);
-#endif
 			lv_obj_set_style_border_width(square, 0, LV_PART_MAIN);
 			lv_obj_set_style_radius(square, 2, LV_PART_MAIN);
 			lv_obj_set_style_pad_all(square, 0, LV_PART_MAIN);
@@ -215,13 +192,8 @@ create_modifier_label(lv_obj_t *container, const char *text, bool use_symbols)
 	{
 		lv_obj_set_style_text_font(label, &DINishCondensed_SemiBold_20, LV_PART_MAIN);
 	}
-#ifdef CONFIG_PROSPECTOR_SHOW_INACTIVE_MODIFIERS
 	lv_obj_set_style_text_color(label, lv_color_hex(0x404040), LV_PART_MAIN);
 	lv_obj_set_style_opa(label, LV_OPA_COVER, LV_PART_MAIN);
-#else
-	lv_obj_set_style_text_color(label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
-	lv_obj_set_style_opa(label, LV_OPA_TRANSP, LV_PART_MAIN);
-#endif
 	lv_obj_center(label);
 	return label;
 }
@@ -252,12 +224,10 @@ zmk_widget_modifier_indicator_init(struct zmk_widget_modifier_indicator *widget,
 		}
 	}
 
-#ifdef CONFIG_PROSPECTOR_SHOW_INACTIVE_MODIFIERS
 	for (int i = 0; i < 4; i++)
 	{
 		zmk_widget_line_segments_set_cell_excluded(MODIFIER_GRID_COL, grid_rows[i], true);
 	}
-#endif
 
 	sys_slist_append(&widgets, &widget->node);
 

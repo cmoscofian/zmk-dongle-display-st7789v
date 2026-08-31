@@ -11,10 +11,7 @@ if(CONFIG_SHIELD_DONGLE_DISPLAY_ST7789V)
 	zephyr_library_include_directories(include)
 	zephyr_library_sources(src/custom_status_screen.c)
 	zephyr_library_sources(src/display_rotate_init.c)
-
-	if(CONFIG_PROSPECTOR_SHOW_MODIFIERS)
-		zephyr_library_sources(src/modifier_order.c)
-	endif()
+	zephyr_library_sources(src/modifier_order.c)
 
 	if(CONFIG_PROSPECTOR_STATUS_SCREEN_CLASSIC)
 		file(GLOB layout_sources src/layouts/classic/*.c)
