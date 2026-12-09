@@ -8,3 +8,5 @@ build:
     dts_root: .
   depends:
     - lvgl
+
+# vim: ft=yaml

@@ -1,8 +1,6 @@
-# Prospector ZMK Module
+# ZMK Dongle Display ST7789v
 
-This is a [ZMK module](https://zmk.dev/docs/features/modules) that provides custom status screen support for the [Prospector](https://github.com/carrefinho/prospector) display dongle.
-
-![Four status screen layouts for Prospector](docs/images/status-screen-update-hero.png)
+![Four status screen layouts](docs/images/status-screen-update-hero.png)
 
 > [!IMPORTANT]
 > This branch is a work-in-progress and is only compatible with the Zephyr 4.1 version of ZMK (current main).
@@ -38,27 +36,27 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: carrefinho                            # <--- add this
-      url-base: https://github.com/carrefinho     # <--- and this
+    - name: cmoscofian                            # <--- add this
+      url-base: https://github.com/cmoscofian     # <--- and this
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
       import: app/west.yml
-    - name: prospector-zmk-module                 # <--- and these
-      remote: carrefinho                          # <---
-      revision: feat/new-status-screens           # <---
+    - name: dongle_display_st7789v                # <--- and these
+      remote: cmoscofian                          # <---
+      revision: main                              # <---
   self:
     path: config
 ```
 
-Then add the `prospector_adapter` shield to the dongle in your `build.yaml`:
+Then add the `dongle_display_st7789v` shield to the dongle in your `build.yaml`:
 
 ```yaml
 ---
 include:
-  - board: xiao_ble//zmk
-    shield: [YOUR KEYBOARD SHIELD]_dongle prospector_adapter
+  - board: nice_nano//zmk
+    shield: [YOUR KEYBOARD SHIELD]_dongle dongle_display_st7789v
 ```
 
 For more information on ZMK Modules and building locally, see [the ZMK docs page on modules.](https://zmk.dev/docs/features/modules)
@@ -92,27 +90,6 @@ keymap {
 ```
 
 ## Configuration
-
-To customize, add config options to your `.conf` file:
-```ini
-CONFIG_PROSPECTOR_USE_AMBIENT_LIGHT_SENSOR=n
-CONFIG_PROSPECTOR_FIXED_BRIGHTNESS=80
-```
-
-### General
-| Name | Description | Default |
-| ---- | ----------- | ------- |
-| `CONFIG_PROSPECTOR_ROTATE_DISPLAY_180` | Rotate the display 180 degrees | n |
-| `CONFIG_PROSPECTOR_USE_AMBIENT_LIGHT_SENSOR` | Use ambient light sensor for auto brightness | y |
-| `CONFIG_PROSPECTOR_FIXED_BRIGHTNESS` | Fixed display brightness when not using ambient light sensor | 50 (1-100) |
-| `CONFIG_PROSPECTOR_LAYER_NAME_UPPERCASE` | Convert layer names to uppercase (Operator and Radii only) | y |
-
-### Modifiers
-| Name | Description | Default |
-| ---- | ----------- | ------- |
-| `CONFIG_PROSPECTOR_SHOW_MODIFIERS` | Display modifier key indicators | y |
-| `CONFIG_PROSPECTOR_SHOW_INACTIVE_MODIFIERS` | Show inactive modifiers dimmed (Classic and Field only) | y |
-| `CONFIG_PROSPECTOR_MODIFIER_ORDER` | Order of modifiers: G=GUI, A=Alt, C=Ctrl, S=Shift | "GACS" |
 
 ### Field-specific
 | Name | Description | Default |
